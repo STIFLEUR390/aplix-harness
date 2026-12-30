@@ -1,0 +1,6 @@
+namespace aplix_harness
+
+/// Web UI placeholder (not yet implemented).
+pub fn web_ui_available() -> bool {
+    false
+}
