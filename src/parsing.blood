@@ -1,0 +1,19 @@
+namespace aplix_harness
+
+/// Extract a string field from a JSON object.
+pub fn json_get_str(json: str, field: str) -> Option<str> {
+    let cursor: std.json.Cursor = std.json.Cursor.new(std.bytes.of_str(json))
+    (try { cursor.field(field)?.as_str()? }).ok()
+}
+
+/// Extract markdown headings (lines starting with #).
+pub fn md_headings(md: str) -> Vec<str> {
+    let lines: Vec<str> = md.lines()
+    let out: Vec<str> = Vec.new<str>()
+    for line in lines {
+        if line.starts_with("#") {
+            out.push(line.clone())
+        }
+    }
+    out
+}

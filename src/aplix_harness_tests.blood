@@ -216,3 +216,13 @@ test "ffi rust_http_get bad host" {
         assert n == -1
     }
 }
+
+test "parsing json_get_str" {
+    let v: Option<str> = json_get_str("{\"a\":\"b\"}", "a")
+    assert v is .Some(s) && s == "b"
+}
+
+test "parsing md_headings" {
+    let hs: Vec<str> = md_headings("# Title\nbody\n## Sub")
+    assert hs.len() == 2u64
+}
