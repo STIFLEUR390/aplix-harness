@@ -60,3 +60,10 @@ test "provider_deepseek build_body" {
     assert b.contains("m")
     assert b.contains("hi")
 }
+
+test "tool_dispatch unknown" {
+    provide { std.sys.SystemFs, std.sys.SystemProcess } {
+        let r: str = dispatch_tool("nope", "")?
+        assert r.contains("unknown tool")
+    }
+}
