@@ -10,3 +10,5 @@ pub extern "C" fn rust_greet(buf: *mut u8, cap: usize) -> usize {
     unsafe { std::ptr::copy_nonoverlapping(msg.as_ptr(), buf, n); }
     n
 }
+
+mod http;

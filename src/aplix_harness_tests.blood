@@ -15,3 +15,13 @@ test "rust_greet writes into buffer" {
         assert buf[0] == h
     }
 }
+
+test "rust_http_get returns -1 on bad host" {
+    provide { RustCore } {
+        let host = std.bytes.of_str("this-host-does-not-exist.invalid")
+        let path = std.bytes.of_str("/")
+        let buf: [u8; 256] = [0u8; 256]
+        let n: i64 = RustCore.rust_http_get(host.view_of(), host.len(), 80u16, path.view_of(), path.len(), mut buf, 256)
+        assert n == -1
+    }
+}
