@@ -1,0 +1,11 @@
+namespace aplix_harness
+
+/// Simple rate limiter: allow if current count is below limit.
+pub fn allow_request(limit: u64, count: u64) -> bool {
+    count < limit
+}
+
+/// Increment a request counter (saturating).
+pub fn increment(count: u64, limit: u64) -> u64 {
+    if count >= limit { limit } else { count + 1 }
+}

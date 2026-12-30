@@ -124,3 +124,14 @@ test "sse is_done" {
     assert is_done("data: [DONE]")
     assert !is_done("data: hi")
 }
+
+test "ratelimit allow_request" {
+    assert allow_request(2u64, 0u64)
+    assert allow_request(2u64, 1u64)
+    assert !allow_request(2u64, 2u64)
+}
+
+test "ratelimit increment" {
+    assert increment(0u64, 2u64) == 1u64
+    assert increment(2u64, 2u64) == 2u64
+}
