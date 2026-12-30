@@ -1,0 +1,14 @@
+namespace aplix_harness
+
+/// Run a shell command via /bin/sh -c and return combined stdout+stderr.
+pub fn run_shell(cmd: str) -> str needs { std.sys.Process } fails { std.sys.IoError } {
+    let c: std.sys.Command = std.sys.command("/bin/sh")
+    std.sys.arg(mut c, "-c")
+    std.sys.arg(mut c, cmd)
+    let out: std.sys.Output = try { std.sys.Process.run(c)? } catch { std.sys.IoError { .. } => return "", std.sys.Nonzero { .. } => return "" }
+    let result: str = out.stdout
+    if !out.stderr.is_empty() {
+        result = "${result}\n[stderr]\n${out.stderr}"
+    }
+    result
+}

@@ -41,3 +41,10 @@ test "tools_fs read/write/edit" {
         assert !ok2
     }
 }
+
+test "tools_shell run_shell" {
+    provide { std.sys.SystemProcess } {
+        let out: str = run_shell("echo hello")?
+        assert out.contains("hello")
+    }
+}
