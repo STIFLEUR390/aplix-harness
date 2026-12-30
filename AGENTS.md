@@ -28,6 +28,16 @@ blood lint                                       # lint (finish gate)
 - `rustcore/` — Rust crate, `crate-type = ["staticlib"]`, exports `#[no_mangle] pub extern "C"` fns.
 - `README.md` — limits & solutions table (keep in sync).
 
+## Kaneo (gestion de projet)
+
+- Workspace : **Aplix** (id `GAiYlKA3Nr2yEh3Ea40IY0f0tvK4rjQ0`).
+- Projet : **Aplix Harness** (id `fgdj9cvy7nbjcymwcnsu69rt`, slug `AH`).
+- Colonnes : To Do → In Progress → In Review → Done.
+
+## Règle de livraison
+
+Après chaque tâche terminée : **commit + push sur GitHub** (branche `main`), et mettre le statut Kaneo à Done. Ne pas laisser de travail non commité.
+
 ## Quirks
 
 - Blood is pre-alpha (0.0.23); no back-compat before 1.0. Pin toolchain.
