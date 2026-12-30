@@ -1,0 +1,10 @@
+namespace aplix_harness
+
+/// Summarize a conversation into a single text (PoC: concatenation).
+pub fn summarize(conv: view Conversation) -> str {
+    let out: str = ""
+    for m in conv.messages {
+        out = "${out}[${m.role}] ${m.content}\n"
+    }
+    out
+}

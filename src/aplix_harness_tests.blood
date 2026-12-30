@@ -182,3 +182,10 @@ test "memory store/recall" {
     let r2: Option<str> = recall(mem, "nope")
     assert r2 is .None
 }
+
+test "summarize summarize" {
+    let conv: Conversation = new_conversation()
+    push_message(mut conv, Message { role: "user", content: "hi" })
+    let s: str = summarize(conv)
+    assert s.contains("hi")
+}
