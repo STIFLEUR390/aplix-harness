@@ -99,3 +99,10 @@ test "tools_search grep compiles" {
         assert true
     }
 }
+
+test "tools_web fetch_url bad host" {
+    provide { RustCore } {
+        let r: str = try { fetch_url("nope.invalid", 80u16, "/")? } catch { Error.Network { .. } => "net-err", _ => "other" }
+        assert r == "net-err"
+    }
+}

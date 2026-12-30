@@ -1,0 +1,18 @@
+namespace aplix_harness
+
+/// Fetch a URL body via the Rust HTTP client (HTTP only).
+pub fn fetch_url(host: str, port: u16, path: str) -> str needs { RustCore } fails { Error, std.Malformed } {
+    let host_bytes = std.bytes.of_str(host)
+    let path_bytes = std.bytes.of_str(path)
+    let buf: [u8; 65536] = [0u8; 65536]
+    let n: i64 = provide { RustCore } {
+        RustCore.rust_http_get(host_bytes.view_of(), host_bytes.len(), port, path_bytes.view_of(), path_bytes.len(), mut buf, 65536)
+    }
+    if n < 0 { fail Error.Network }
+    std.text.from_utf8_slice(buf[0..n.to_u64()])?
+}
+
+/// Web search via shell (curl to a search endpoint) — PoC.
+pub fn search_web(query: str) -> str needs { std.sys.Process } fails { std.sys.IoError } {
+    run_shell("curl -s 'https://duckduckgo.com/html/?q=${query}' | head -c 2000")?
+}
