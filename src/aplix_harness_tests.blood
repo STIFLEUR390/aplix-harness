@@ -135,3 +135,10 @@ test "ratelimit increment" {
     assert increment(0u64, 2u64) == 1u64
     assert increment(2u64, 2u64) == 2u64
 }
+
+test "plugin_loader load_plugin missing" {
+    provide { std.sys.MemFs } {
+        let ok: bool = load_plugin("nope.blood")?
+        assert !ok
+    }
+}

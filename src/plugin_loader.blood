@@ -1,0 +1,11 @@
+namespace aplix_harness
+
+/// Check if a plugin file exists at the given path.
+pub fn plugin_exists(path: str) -> bool needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.exists(path)?
+}
+
+/// Load a plugin by path (PoC: only checks existence).
+pub fn load_plugin(path: str) -> bool needs { std.sys.Fs } fails { std.sys.IoError } {
+    plugin_exists(path)?
+}
