@@ -16,19 +16,3 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
     }
     std.sys.Stdio.write_out(greet())?
 }
-
-test "rust_add works" {
-    provide { RustCore } {
-        assert RustCore.rust_add(1, 2) == 3
-    }
-}
-
-test "rust_greet writes into buffer" {
-    provide { RustCore } {
-        let buf: [u8; 64] = [0u8; 64]
-        let n: u64 = RustCore.rust_greet(mut buf, 64)
-        assert n == 16u64
-        let h: u8 = 'h'
-        assert buf[0] == h
-    }
-}

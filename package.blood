@@ -10,4 +10,8 @@ Package {
             lib_dirs: ["rustcore/target/release"]
         }
     }
+    batches: [
+        Batch { name: "aplix_harness", include: ["src/*.blood"], exclude: ["src/*_tests.blood"] }
+        Batch { name: "tests", marks: [.Test, .Leaf], include: ["src/*_tests.blood"] }
+    ]
 }
