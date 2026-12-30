@@ -1,0 +1,28 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Blood
+        run: |
+          sh -c "$(curl -fsSL https://raw.githubusercontent.com/anomalyco/blood/HEAD/tools/install/install.sh)"
+          echo "$HOME/.blood/bin" >> $GITHUB_PATH
+      - name: Build
+        run: |
+          cd rustcore && cargo build --release && cd ..
+          rm -f rustcore/target/release/librustcore.so
+          blood build --release
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            aplix_harness
+            rustcore/target/release/librustcore.a
