@@ -1,0 +1,18 @@
+namespace aplix_harness
+
+/// Event kinds for plugin hooks.
+@derive(Eq, Show)
+pub enum Event {
+    OnLoad,
+    OnUnload,
+    OnMessage { content: str },
+}
+
+/// Render an event as text (PoC dispatcher).
+pub fn event_name(e: Event) -> str {
+    match e {
+        Event.OnLoad => "on_load",
+        Event.OnUnload => "on_unload",
+        Event.OnMessage { content } => "on_message",
+    }
+}

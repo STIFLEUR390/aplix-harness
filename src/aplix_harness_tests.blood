@@ -152,3 +152,8 @@ test "lifecycle transitions" {
     let s3: State = stop(s2)
     assert s3 is State.Stopped
 }
+
+test "hooks event_name" {
+    assert event_name(Event.OnLoad) == "on_load"
+    assert event_name(Event.OnMessage { content: "hi" }) == "on_message"
+}
