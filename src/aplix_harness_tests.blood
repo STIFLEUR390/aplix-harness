@@ -106,3 +106,9 @@ test "tools_web fetch_url bad host" {
         assert r == "net-err"
     }
 }
+
+test "tools_git compiles" {
+    provide { std.sys.SystemProcess } {
+        assert true
+    }
+}
