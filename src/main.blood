@@ -4,10 +4,15 @@ pub fn greet() -> str {
     "hello from aplix_harness\n"
 }
 
-pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
     provide { RustCore } {
         let r: i32 = RustCore.rust_add(40, 2)
         std.sys.Stdio.write_out("rust_add(40, 2) = ${r}\n")?
+
+        let buf: [u8; 64] = [0u8; 64]
+        let n: u64 = RustCore.rust_greet(mut buf, 64)
+        let s: str = std.text.from_utf8_slice(buf[0..n])?
+        std.sys.Stdio.write_out("rust_greet: ${s}")?
     }
     std.sys.Stdio.write_out(greet())?
 }
@@ -15,5 +20,15 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
 test "rust_add works" {
     provide { RustCore } {
         assert RustCore.rust_add(1, 2) == 3
+    }
+}
+
+test "rust_greet writes into buffer" {
+    provide { RustCore } {
+        let buf: [u8; 64] = [0u8; 64]
+        let n: u64 = RustCore.rust_greet(mut buf, 64)
+        assert n == 16u64
+        let h: u8 = 'h'
+        assert buf[0] == h
     }
 }
