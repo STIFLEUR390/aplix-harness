@@ -1,0 +1,14 @@
+namespace aplix_harness
+
+/// Errors propagated from Rust FFI calls.
+@derive(Eq, Show)
+pub enum FfiError {
+    Trap { code: u8 },
+    Unknown,
+}
+
+/// Return the last FFI trap code (PoC: always 0).
+/// shortcut: blood_last_trap_code not yet wired; integrate via extern service when needed.
+pub fn last_trap_code() -> u8 {
+    0u8
+}

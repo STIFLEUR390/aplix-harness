@@ -234,3 +234,7 @@ test "crypto hash_str deterministic" {
         assert h1 == h2
     }
 }
+
+test "ffi_errors last_trap_code" {
+    assert last_trap_code() == 0u8
+}
