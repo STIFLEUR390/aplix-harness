@@ -173,3 +173,12 @@ test "compaction compact" {
     let c: Conversation = compact(conv, 2u64)
     assert len(c) == 2u64
 }
+
+test "memory store/recall" {
+    let mem: Memory = new_memory()
+    store(mut mem, "k", "v")
+    let r: Option<str> = recall(mem, "k")
+    assert r is .Some(v) && v == "v"
+    let r2: Option<str> = recall(mem, "nope")
+    assert r2 is .None
+}
