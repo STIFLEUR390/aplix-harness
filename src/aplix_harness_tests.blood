@@ -247,3 +247,9 @@ test "audit log_action" {
 test "plugin_hello HelloPlugin name" {
     assert HelloPlugin.name() == "hello"
 }
+
+test "stop_conditions should_stop" {
+    assert should_stop(8u64, 8u64, true)
+    assert should_stop(1u64, 8u64, false)
+    assert !should_stop(1u64, 8u64, true)
+}

@@ -1,0 +1,8 @@
+namespace aplix_harness
+
+/// Determine whether the agent loop should stop.
+pub fn should_stop(iter: u64, max_iters: u64, has_tool_call: bool) -> bool {
+    if iter >= max_iters { return true }
+    if !has_tool_call { return true }
+    false
+}
