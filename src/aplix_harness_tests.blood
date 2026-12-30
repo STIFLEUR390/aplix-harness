@@ -25,3 +25,19 @@ test "rust_http_get returns -1 on bad host" {
         assert n == -1
     }
 }
+
+test "tools_fs read/write/edit" {
+    provide { std.sys.MemFs } {
+        let path: str = "test.txt"
+        write_file(path, "hello world")?
+        let c: str = read_file(path)?
+        assert c == "hello world"
+        let ok: bool = edit_file(path, "world", "blood")?
+        assert ok
+        let c2: str = read_file(path)?
+        assert c2 == "hello blood"
+        write_file(path, "a a")?
+        let ok2: bool = edit_file(path, "a", "b")?
+        assert !ok2
+    }
+}
