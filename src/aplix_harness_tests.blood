@@ -142,3 +142,13 @@ test "plugin_loader load_plugin missing" {
         assert !ok
     }
 }
+
+test "lifecycle transitions" {
+    let s0: State = State.Unloaded
+    let s1: State = init(s0)
+    assert s1 is State.Loaded
+    let s2: State = start(s1)
+    assert s2 is State.Running
+    let s3: State = stop(s2)
+    assert s3 is State.Stopped
+}
