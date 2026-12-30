@@ -81,3 +81,14 @@ test "sandbox is_allowed" {
 test "permissions has_permission" {
     assert has_permission("read_file", Permission.Read)
 }
+
+test "validation validate_path" {
+    assert validate_path("foo.txt")
+    assert !validate_path("")
+    assert !validate_path("../etc/passwd")
+}
+
+test "validation validate_url" {
+    assert validate_url("https://example.com")
+    assert !validate_url("ftp://x")
+}

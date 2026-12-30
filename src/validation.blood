@@ -1,0 +1,13 @@
+namespace aplix_harness
+
+/// Validate a file path: non-empty and no traversal segments.
+pub fn validate_path(path: str) -> bool {
+    if path.is_empty() { return false }
+    if path.contains("..") { return false }
+    true
+}
+
+/// Validate a URL: must start with http:// or https://.
+pub fn validate_url(url: str) -> bool {
+    url.starts_with("http://") || url.starts_with("https://")
+}
