@@ -1,0 +1,50 @@
+name: Build All Platforms
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Blood
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            echo "Blood install on Windows: manual step required"
+          else
+            sh -c "$(curl -fsSL https://raw.githubusercontent.com/anomalyco/blood/HEAD/tools/install/install.sh)"
+            echo "$HOME/.blood/bin" >> $GITHUB_PATH
+          fi
+
+      - name: Build Rust
+        run: cd rustcore && cargo build --release
+
+      - name: Remove stale .so (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: rm -f rustcore/target/release/librustcore.so
+
+      - name: Blood check
+        run: blood check
+
+      - name: Blood build
+        run: blood build --release
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: aplix-harness-${{ matrix.os }}
+          path: |
+            aplix_harness
+            rustcore/target/release/librustcore.*

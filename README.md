@@ -31,6 +31,31 @@ aplix-harness/
   ```
 - Clang 16+ (`$BLOOD_CC`), as required by Blood.
 
+## Install
+
+### Linux / macOS
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/STIFLEUR390/aplix-harness/main/install/install.sh | bash
+```
+
+### Windows (PowerShell)
+
+```powershell
+irm https://raw.githubusercontent.com/STIFLEUR390/aplix-harness/main/install/install.ps1 | iex
+```
+
+### Manual
+
+```sh
+git clone https://github.com/STIFLEUR390/aplix-harness.git
+cd aplix-harness
+export PATH="/opt/mise/shims:$HOME/.blood/bin:$PATH"
+cd rustcore && cargo build --release && cd ..
+rm -f rustcore/target/release/librustcore.so
+blood check && blood test && blood run
+```
+
 ## Build
 
 ```sh
