@@ -1,0 +1,6 @@
+namespace aplix_harness
+
+/// Determine whether a retry should be attempted.
+pub fn should_retry(attempt: u64, max_retries: u64) -> bool {
+    attempt < max_retries
+}
