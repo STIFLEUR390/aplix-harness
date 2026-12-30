@@ -67,3 +67,8 @@ test "tool_dispatch unknown" {
         assert r.contains("unknown tool")
     }
 }
+
+test "plugin manifest construct" {
+    let m: PluginManifest = PluginManifest { name: "p", version: "1", description: "d" }
+    assert m.name == "p"
+}

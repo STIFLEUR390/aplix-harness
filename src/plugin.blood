@@ -1,0 +1,17 @@
+namespace aplix_harness
+
+/// Plugin manifest metadata.
+@derive(Eq, Show)
+pub struct PluginManifest {
+    pub name: str,
+    pub version: str,
+    pub description: str,
+}
+
+/// Plugin lifecycle and hooks.
+pub trait Plugin {
+    fn name() -> str
+    fn init() fails { Error }
+    fn on_load() fails { Error }
+    fn on_unload() fails { Error }
+}
