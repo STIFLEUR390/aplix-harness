@@ -77,3 +77,7 @@ test "sandbox is_allowed" {
     assert is_allowed("echo hi")
     assert !is_allowed("rm -rf /")
 }
+
+test "permissions has_permission" {
+    assert has_permission("read_file", Permission.Read)
+}

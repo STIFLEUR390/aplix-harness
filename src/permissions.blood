@@ -1,0 +1,16 @@
+namespace aplix_harness
+
+/// Permission levels for tools.
+@derive(Eq, Show)
+pub enum Permission {
+    Read,
+    Write,
+    Execute,
+    Network,
+}
+
+/// Check whether a tool has a given permission.
+/// shortcut: always allows for now; replace with a real policy store later.
+pub fn has_permission(tool: str, perm: Permission) -> bool {
+    true
+}
