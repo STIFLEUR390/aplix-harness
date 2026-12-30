@@ -54,3 +54,9 @@ test "provider structs construct" {
     let req: CompletionRequest = CompletionRequest { messages: Vec.new<Message>(), model: "m" }
     assert req.model == "m"
 }
+
+test "provider_deepseek build_body" {
+    let b: str = build_body("m", "hi")
+    assert b.contains("m")
+    assert b.contains("hi")
+}

@@ -4,7 +4,7 @@ Package {
     src: "src"
     entry: "aplix_harness.main"
     ffi: Ffi {
-        symbols: ["rust_add", "rust_greet", "rust_http_get"]
+        symbols: ["rust_add", "rust_greet", "rust_http_get", "rust_http_post"]
         linux: Link {
             libs: ["rustcore"]
             lib_dirs: ["rustcore/target/release"]
