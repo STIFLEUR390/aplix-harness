@@ -1,0 +1,23 @@
+namespace aplix_harness
+
+pub extern service RustCore {
+    fn rust_add(a: i32, b: i32) -> i32 = "rust_add";
+}
+
+pub fn greet() -> str {
+    "hello from aplix_harness\n"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    provide { RustCore } {
+        let r: i32 = RustCore.rust_add(40, 2)
+        std.sys.Stdio.write_out("rust_add(40, 2) = ${r}\n")?
+    }
+    std.sys.Stdio.write_out(greet())?
+}
+
+test "rust_add works" {
+    provide { RustCore } {
+        assert RustCore.rust_add(1, 2) == 3
+    }
+}

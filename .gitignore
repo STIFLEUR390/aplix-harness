@@ -1,0 +1,14 @@
+.blood/
+*.exe
+*.dll
+*.pdb
+*.lib
+*.exp
+*.o
+*.obj
+/aplix_harness
+rustcore/target/
+*.so
+*.a
+*.dylib
+*.d

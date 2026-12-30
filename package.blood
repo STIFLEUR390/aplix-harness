@@ -1,0 +1,12 @@
+Package {
+    name: "aplix_harness"
+    version: "0.1.0"
+    entry: "aplix_harness.main"
+    ffi: Ffi {
+        symbols: ["rust_add", "rust_greet"]
+        linux: Link {
+            libs: ["rustcore"]
+            lib_dirs: ["rustcore/target/release"]
+        }
+    }
+}
