@@ -1,0 +1,21 @@
+namespace aplix_harness
+
+/// Example plugin implementation.
+pub struct HelloPlugin {
+    pub name: str,
+}
+
+impl Plugin for HelloPlugin {
+    fn name() -> str {
+        "hello"
+    }
+    fn init() fails { Error } {
+        ()
+    }
+    fn on_load() fails { Error } {
+        ()
+    }
+    fn on_unload() fails { Error } {
+        ()
+    }
+}

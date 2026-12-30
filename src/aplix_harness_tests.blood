@@ -243,3 +243,7 @@ test "audit log_action" {
     let e: str = log_action("read_file")
     assert e.contains("read_file")
 }
+
+test "plugin_hello HelloPlugin name" {
+    assert HelloPlugin.name() == "hello"
+}
