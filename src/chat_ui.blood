@@ -1,0 +1,6 @@
+namespace aplix_harness
+
+/// Render a message for display.
+pub fn render_message(msg: Message) -> str {
+    "[${msg.role}] ${msg.content}"
+}

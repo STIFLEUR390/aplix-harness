@@ -193,3 +193,9 @@ test "summarize summarize" {
 test "tui tui_available" {
     assert tui_available()
 }
+
+test "chat_ui render_message" {
+    let m: Message = Message { role: "user", content: "hi" }
+    let r: str = render_message(m)
+    assert r == "[user] hi"
+}
