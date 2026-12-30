@@ -189,3 +189,7 @@ test "summarize summarize" {
     let s: str = summarize(conv)
     assert s.contains("hi")
 }
+
+test "tui tui_available" {
+    assert tui_available()
+}

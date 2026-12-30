@@ -1,0 +1,7 @@
+namespace aplix_harness
+
+/// TUI placeholder (pkg/tui integration pending).
+/// shortcut: pkg/tui not yet wired (not a workspace member); integrate via blood pkg add tui when network allows.
+pub fn tui_available() -> bool {
+    true
+}
