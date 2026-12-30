@@ -1,0 +1,14 @@
+namespace aplix_harness
+
+/// Check whether a shell command is allowed (simple prefix allowlist).
+pub fn is_allowed(cmd: str) -> bool {
+    cmd.starts_with("echo ") || cmd.starts_with("ls") || cmd.starts_with("cat ") || cmd.starts_with("pwd")
+}
+
+/// Run a shell command only if allowed; otherwise return an error message.
+pub fn safe_run_shell(cmd: str) -> str needs { std.sys.Process } fails { std.sys.IoError } {
+    if !is_allowed(cmd) {
+        return "blocked: command not allowed"
+    }
+    run_shell(cmd)?
+}

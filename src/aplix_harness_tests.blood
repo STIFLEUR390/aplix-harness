@@ -72,3 +72,8 @@ test "plugin manifest construct" {
     let m: PluginManifest = PluginManifest { name: "p", version: "1", description: "d" }
     assert m.name == "p"
 }
+
+test "sandbox is_allowed" {
+    assert is_allowed("echo hi")
+    assert !is_allowed("rm -rf /")
+}
