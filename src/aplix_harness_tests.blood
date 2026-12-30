@@ -271,3 +271,8 @@ test "provider_openai compiles" {
         assert true
     }
 }
+
+test "config default_config" {
+    let c: Config = default_config()
+    assert c.model == "deepseek-chat"
+}

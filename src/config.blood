@@ -1,0 +1,24 @@
+namespace aplix_harness
+
+/// Application configuration.
+@derive(Eq, Show)
+pub struct Config {
+    pub model: str,
+    pub api_key: str,
+}
+
+/// Default configuration.
+pub fn default_config() -> Config {
+    Config { model: "deepseek-chat", api_key: "" }
+}
+
+/// Load config from a path (PoC: returns default).
+pub fn load_config(path: str) -> Config needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    default_config()
+}
+
+/// Save config to a path.
+pub fn save_config(path: str, cfg: Config) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let content: str = "model=${cfg.model}\napi_key=${cfg.api_key}\n"
+    std.sys.write_text(path, content)?
+}
