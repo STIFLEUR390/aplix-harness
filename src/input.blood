@@ -1,0 +1,7 @@
+namespace aplix_harness
+
+/// Read a line from stdin (PoC: returns empty string).
+/// shortcut: stdin reading not yet wired; use std.sys.Stdio.read_in in a follow-up.
+pub fn read_input() -> str needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    ""
+}

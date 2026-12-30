@@ -199,3 +199,10 @@ test "chat_ui render_message" {
     let r: str = render_message(m)
     assert r == "[user] hi"
 }
+
+test "input read_input compiles" {
+    provide { std.sys.SystemStdio } {
+        let s: str = read_input()?
+        assert true
+    }
+}
