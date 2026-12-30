@@ -265,3 +265,9 @@ test "agent loop compiles" {
         assert true
     }
 }
+
+test "provider_openai compiles" {
+    provide { RustCore } {
+        assert true
+    }
+}
