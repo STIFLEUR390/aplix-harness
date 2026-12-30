@@ -164,3 +164,12 @@ test "history new/push/len" {
     push_message(mut conv, Message { role: "user", content: "hi" })
     assert len(conv) == 1u64
 }
+
+test "compaction compact" {
+    let conv: Conversation = new_conversation()
+    push_message(mut conv, Message { role: "user", content: "a" })
+    push_message(mut conv, Message { role: "user", content: "b" })
+    push_message(mut conv, Message { role: "user", content: "c" })
+    let c: Conversation = compact(conv, 2u64)
+    assert len(c) == 2u64
+}

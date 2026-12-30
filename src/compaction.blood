@@ -1,0 +1,12 @@
+namespace aplix_harness
+
+/// Keep only the last `keep_last` messages of a conversation.
+pub fn compact(conv: view Conversation, keep_last: u64) -> Conversation {
+    let n: u64 = conv.messages.len()
+    if keep_last >= n {
+        return Conversation { messages: conv.messages.clone() }
+    }
+    let start: u64 = n - keep_last
+    let sliced: Vec<Message> = conv.messages.slice(start, n)
+    Conversation { messages: sliced }
+}
