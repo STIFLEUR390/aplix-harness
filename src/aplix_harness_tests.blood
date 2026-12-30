@@ -48,3 +48,9 @@ test "tools_shell run_shell" {
         assert out.contains("hello")
     }
 }
+
+test "provider structs construct" {
+    let m: Message = Message { role: "user", content: "hi" }
+    let req: CompletionRequest = CompletionRequest { messages: Vec.new<Message>(), model: "m" }
+    assert req.model == "m"
+}

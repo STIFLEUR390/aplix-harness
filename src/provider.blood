@@ -1,0 +1,33 @@
+namespace aplix_harness
+
+/// Provider errors.
+@derive(Eq, Show)
+pub enum Error {
+    Network,
+    Auth,
+    RateLimit,
+    Other { msg: str },
+}
+
+/// A chat message.
+@derive(Eq, Show)
+pub struct Message {
+    pub role: str,
+    pub content: str,
+}
+
+/// A completion request.
+pub struct CompletionRequest {
+    pub messages: Vec<Message>,
+    pub model: str,
+}
+
+/// A completion response.
+pub struct CompletionResponse {
+    pub content: str,
+}
+
+/// Provider interface for LLM backends.
+pub trait Provider {
+    fn complete(req: CompletionRequest) -> CompletionResponse fails { Error }
+}
