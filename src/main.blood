@@ -1,9 +1,5 @@
 namespace aplix_harness
 
-pub extern service RustCore {
-    fn rust_add(a: i32, b: i32) -> i32 = "rust_add";
-}
-
 pub fn greet() -> str {
     "hello from aplix_harness\n"
 }

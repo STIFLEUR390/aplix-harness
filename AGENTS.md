@@ -23,8 +23,9 @@ blood lint                                       # lint (finish gate)
 
 ## Structure
 
-- `main.blood` — entry point + `extern service RustCore` declarations.
-- `package.blood` — manifest; `ffi:` links the Rust staticlib (`libs: ["rustcore"]`, `lib_dirs: ["rustcore/target/release"]`).
+- `src/main.blood` — entry point.
+- `src/rust_bridge.blood` — `extern service RustCore` declarations.
+- `package.blood` — manifest (`src: "src"`); `ffi:` links the Rust staticlib (`libs: ["rustcore"]`, `lib_dirs: ["rustcore/target/release"]`).
 - `rustcore/` — Rust crate, `crate-type = ["staticlib"]`, exports `#[no_mangle] pub extern "C"` fns.
 - `README.md` — limits & solutions table (keep in sync).
 

@@ -1,6 +1,7 @@
 Package {
     name: "aplix_harness"
     version: "0.1.0"
+    src: "src"
     entry: "aplix_harness.main"
     ffi: Ffi {
         symbols: ["rust_add", "rust_greet"]

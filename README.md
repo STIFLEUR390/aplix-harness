@@ -12,7 +12,9 @@ rebuilt with a **Blood** core and a **Rust** backend for the heavy lifting.
 
 ```
 aplix-harness/
-├── main.blood          # Blood entry point + extern service declarations
+├── src/
+│   ├── main.blood      # Blood entry point
+│   └── rust_bridge.blood  # extern service declarations (FFI)
 ├── package.blood       # Blood manifest (FFI link to Rust)
 ├── rustcore/           # Rust crate (staticlib, C ABI exports)
 │   ├── Cargo.toml

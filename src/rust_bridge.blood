@@ -1,0 +1,7 @@
+namespace aplix_harness
+
+/// FFI bridge to the Rust backend (staticlib `rustcore`).
+pub extern service RustCore {
+    fn rust_add(a: i32, b: i32) -> i32 = "rust_add";
+    fn rust_greet(@ptr mut buf: [u8], cap: u64) -> u64 = "rust_greet";
+}
