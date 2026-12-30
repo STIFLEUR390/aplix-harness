@@ -1,0 +1,11 @@
+namespace aplix_harness
+
+/// Grep for a pattern in a path (returns matching lines).
+pub fn grep(pattern: str, path: str) -> str needs { std.sys.Process } fails { std.sys.IoError } {
+    run_shell("grep -rn -- '${pattern}' '${path}'")?
+}
+
+/// Find files matching a glob pattern under a path.
+pub fn glob(pattern: str, path: str) -> str needs { std.sys.Process } fails { std.sys.IoError } {
+    run_shell("find '${path}' -name '${pattern}' -type f")?
+}

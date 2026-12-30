@@ -92,3 +92,10 @@ test "validation validate_url" {
     assert validate_url("https://example.com")
     assert !validate_url("ftp://x")
 }
+
+test "tools_search grep compiles" {
+    provide { std.sys.SystemProcess } {
+        let r: str = grep("x", ".")?
+        assert true
+    }
+}
