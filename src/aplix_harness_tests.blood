@@ -206,3 +206,13 @@ test "input read_input compiles" {
         assert true
     }
 }
+
+test "ffi rust_http_get bad host" {
+    provide { RustCore } {
+        let host = std.bytes.of_str("nope.invalid")
+        let path = std.bytes.of_str("/")
+        let buf: [u8; 256] = [0u8; 256]
+        let n: i64 = RustCore.rust_http_get(host.view_of(), host.len(), 80u16, path.view_of(), path.len(), mut buf, 256)
+        assert n == -1
+    }
+}
