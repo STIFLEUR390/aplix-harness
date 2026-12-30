@@ -1,0 +1,6 @@
+namespace aplix_harness
+
+/// Run a single agent turn: send `prompt` to the LLM and return its reply.
+pub fn run_agent(api_key: str, model: str, prompt: str) -> str needs { RustCore } fails { Error } {
+    deepseek_complete(api_key, model, prompt)?
+}
