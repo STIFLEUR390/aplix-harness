@@ -1,0 +1,15 @@
+namespace aplix_harness
+
+/// Extract the payload from a "data: ..." SSE line.
+pub fn parse_sse_data(line: str) -> Option<str> {
+    if line.starts_with("data: ") {
+        .Some(line[6..].clone())
+    } else {
+        .None
+    }
+}
+
+/// Check if a line signals end of stream.
+pub fn is_done(line: str) -> bool {
+    line == "data: [DONE]"
+}

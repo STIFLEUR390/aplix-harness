@@ -112,3 +112,15 @@ test "tools_git compiles" {
         assert true
     }
 }
+
+test "sse parse_sse_data" {
+    let d: Option<str> = parse_sse_data("data: hello")
+    assert d is .Some(v) && v == "hello"
+    let n: Option<str> = parse_sse_data("event: x")
+    assert n is .None
+}
+
+test "sse is_done" {
+    assert is_done("data: [DONE]")
+    assert !is_done("data: hi")
+}
