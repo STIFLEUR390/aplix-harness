@@ -238,3 +238,8 @@ test "crypto hash_str deterministic" {
 test "ffi_errors last_trap_code" {
     assert last_trap_code() == 0u8
 }
+
+test "audit log_action" {
+    let e: str = log_action("read_file")
+    assert e.contains("read_file")
+}

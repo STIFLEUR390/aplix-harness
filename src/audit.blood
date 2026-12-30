@@ -1,0 +1,6 @@
+namespace aplix_harness
+
+/// Log an action for audit purposes.
+pub fn log_action(action: str) -> str {
+    "[AUDIT] ${action}"
+}
