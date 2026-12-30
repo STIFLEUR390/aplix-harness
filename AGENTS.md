@@ -29,6 +29,13 @@ blood lint                                       # lint (finish gate)
 - `rustcore/` — Rust crate, `crate-type = ["staticlib"]`, exports `#[no_mangle] pub extern "C"` fns.
 - `README.md` — limits & solutions table (keep in sync).
 
+## Conventions
+
+- Blood: `pub` pour les items exportés, `priv` pour le reste. Pas de `let mut` (locals mutables par défaut). Pas de `as` (utiliser `.to_*()`). Pas de `;` final. `@derive(...)` plutôt que `copy struct`. Voir `blood guide` / skill blood.
+- Rust: `snake_case` pour les fonctions, `PascalCase` pour les types. Exports FFI en `#[no_mangle] pub extern "C"` avec noms `snake_case` (ex. `rust_add`).
+- Un module par fichier dans `src/`, namespace `aplix_harness` partagé.
+- Tests inline (`test "..."`) ou sibling `*_tests.blood` dans `src/`.
+
 ## Kaneo (gestion de projet)
 
 - Workspace : **Aplix** (id `GAiYlKA3Nr2yEh3Ea40IY0f0tvK4rjQ0`).
