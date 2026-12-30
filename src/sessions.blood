@@ -1,0 +1,19 @@
+namespace aplix_harness
+
+/// A stored session.
+@derive(Eq, Show)
+pub struct Session {
+    pub id: str,
+    pub title: str,
+}
+
+/// Save a session to a path.
+pub fn save_session(path: str, s: Session) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let content: str = "id=${s.id}\ntitle=${s.title}\n"
+    std.sys.write_text(path, content)?
+}
+
+/// Load a session from a path (PoC: returns default).
+pub fn load_session(path: str) -> Session needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    Session { id: "default", title: "untitled" }
+}

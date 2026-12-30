@@ -276,3 +276,11 @@ test "config default_config" {
     let c: Config = default_config()
     assert c.model == "deepseek-chat"
 }
+
+test "sessions save_session compiles" {
+    provide { std.sys.MemFs } {
+        let s: Session = Session { id: "1", title: "t" }
+        save_session("s.txt", s)?
+        assert true
+    }
+}
