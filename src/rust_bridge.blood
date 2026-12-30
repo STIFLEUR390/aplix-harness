@@ -6,4 +6,5 @@ pub extern service RustCore {
     fn rust_greet(@ptr mut buf: [u8], cap: u64) -> u64 = "rust_greet";
     fn rust_http_get(@ptr host: [u8], host_len: u64, port: u16, @ptr path: [u8], path_len: u64, @ptr mut buf: [u8], cap: u64) -> i64 = "rust_http_get";
     fn rust_http_post(@ptr url: [u8], url_len: u64, @ptr auth: [u8], auth_len: u64, @ptr body: [u8], body_len: u64, @ptr mut buf: [u8], cap: u64) -> i64 = "rust_http_post";
+    fn rust_hash(@ptr input: [u8], len: u64) -> u64 = "rust_hash";
 }

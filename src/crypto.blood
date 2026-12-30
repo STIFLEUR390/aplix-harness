@@ -1,0 +1,9 @@
+namespace aplix_harness
+
+/// Hash a string using the Rust backend.
+pub fn hash_str(s: str) -> u64 needs { RustCore } {
+    let bytes = std.bytes.of_str(s)
+    provide { RustCore } {
+        RustCore.rust_hash(bytes.view_of(), bytes.len())
+    }
+}

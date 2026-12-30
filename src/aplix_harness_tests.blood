@@ -226,3 +226,11 @@ test "parsing md_headings" {
     let hs: Vec<str> = md_headings("# Title\nbody\n## Sub")
     assert hs.len() == 2u64
 }
+
+test "crypto hash_str deterministic" {
+    provide { RustCore } {
+        let h1: u64 = hash_str("abc")
+        let h2: u64 = hash_str("abc")
+        assert h1 == h2
+    }
+}

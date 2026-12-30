@@ -13,3 +13,4 @@ pub extern "C" fn rust_greet(buf: *mut u8, cap: usize) -> usize {
 
 mod http;
 mod http_post;
+mod crypto;
