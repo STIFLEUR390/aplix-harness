@@ -1,0 +1,6 @@
+namespace aplix_harness
+
+/// Migrate an old config string to the new format (PoC: identity).
+pub fn migrate(move old: str) -> str {
+    old
+}

@@ -289,3 +289,7 @@ test "logging log" {
     let e: str = log("INFO", "hello")
     assert e == "[INFO] hello"
 }
+
+test "migration migrate" {
+    assert migrate("x") == "x"
+}
