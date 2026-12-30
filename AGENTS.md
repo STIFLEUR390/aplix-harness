@@ -1,3 +1,38 @@
-This is a Blood package (`package.blood` + `.blood` files).
-Run `blood guide` for syntax/laws, `blood guide std` for typed stdlib signatures, and `blood guide list` for all topics.
-Run `blood check` and `blood test` after edits (both auto-sync disk).
+# Aplix Harness
+
+Agent harness: Blood core + Rust backend via FFI (C ABI). Repo: STIFLEUR390/aplix-harness. Kaneo project "Aplix Harness" (workspace Aplix).
+
+## Commands
+
+Blood toolchain is under `~/.blood/bin` and Rust under `/opt/mise/shims`; neither is on `PATH` by default:
+
+```sh
+export PATH="/opt/mise/shims:$HOME/.blood/bin:$PATH"
+```
+
+```sh
+cd rustcore && cargo build --release && cd ..   # build Rust staticlib
+rm -f rustcore/target/release/librustcore.so     # remove stale cdylib artifact
+blood check                                      # type/ownership check
+blood test                                       # tests (sibling *_tests.blood + 1-hop callers)
+blood run                                        # run
+blood lint                                       # lint (finish gate)
+```
+
+`blood check`/`test`/`build` preserve files byte-for-byte. New non-trivial logic needs a test or assert self-check.
+
+## Structure
+
+- `main.blood` — entry point + `extern service RustCore` declarations.
+- `package.blood` — manifest; `ffi:` links the Rust staticlib (`libs: ["rustcore"]`, `lib_dirs: ["rustcore/target/release"]`).
+- `rustcore/` — Rust crate, `crate-type = ["staticlib"]`, exports `#[no_mangle] pub extern "C"` fns.
+- `README.md` — limits & solutions table (keep in sync).
+
+## Quirks
+
+- Blood is pre-alpha (0.0.23); no back-compat before 1.0. Pin toolchain.
+- FFI surface is manual: every symbol must be declared in `extern service` AND listed in `ffi.symbols` (exact names or trailing `*`).
+- Rust must be `staticlib` to avoid rpath/`.so` loading issues; cargo leaves stale `.so` when switching crate-type — delete it.
+- Blood does not free Rust-allocated memory: keep Rust exports allocation-free or manage allocs on the Rust side.
+- Heavy Rust modules may need extra system libs under `linux: Link { libs: [...] }`.
+- Go is an alternative backend but its GC/runtime must stay on the Go side.
