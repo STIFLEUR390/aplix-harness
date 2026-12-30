@@ -1,0 +1,21 @@
+namespace aplix_harness
+
+/// A conversation history (list of messages).
+pub struct Conversation {
+    pub messages: Vec<Message>,
+}
+
+/// Create an empty conversation.
+pub fn new_conversation() -> Conversation {
+    Conversation { messages: Vec.new<Message>() }
+}
+
+/// Append a message to a conversation.
+pub fn push_message(mut conv: Conversation, move msg: Message) {
+    conv.messages.push(move msg)
+}
+
+/// Number of messages.
+pub fn len(conv: view Conversation) -> u64 {
+    conv.messages.len()
+}

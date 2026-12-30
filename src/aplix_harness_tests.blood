@@ -157,3 +157,10 @@ test "hooks event_name" {
     assert event_name(Event.OnLoad) == "on_load"
     assert event_name(Event.OnMessage { content: "hi" }) == "on_message"
 }
+
+test "history new/push/len" {
+    let conv: Conversation = new_conversation()
+    assert len(conv) == 0u64
+    push_message(mut conv, Message { role: "user", content: "hi" })
+    assert len(conv) == 1u64
+}
