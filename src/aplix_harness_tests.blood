@@ -284,3 +284,8 @@ test "sessions save_session compiles" {
         assert true
     }
 }
+
+test "logging log" {
+    let e: str = log("INFO", "hello")
+    assert e == "[INFO] hello"
+}

@@ -1,0 +1,6 @@
+namespace aplix_harness
+
+/// Log a message with a level (PoC: returns formatted string).
+pub fn log(level: str, msg: str) -> str {
+    "[${level}] ${msg}"
+}
