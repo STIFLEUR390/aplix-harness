@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Blood
+        run: |
+          sh -c "$(curl -fsSL https://raw.githubusercontent.com/anomalyco/blood/HEAD/tools/install/install.sh)"
+          echo "$HOME/.blood/bin" >> $GITHUB_PATH
+
+      - name: Build Rust staticlib
+        run: cd rustcore && cargo build --release
+
+      - name: Remove stale shared object
+        run: rm -f rustcore/target/release/librustcore.so
+
+      - name: Blood check
+        run: blood check
+
+      - name: Blood test
+        run: blood test
